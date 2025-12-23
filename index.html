@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Incoming call</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  color:#fff;
+  font-family: Roboto, Arial;
+}
+.screen{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  text-align:center;
+}
+.top{
+  margin-top:40px;
+}
+.number{
+  font-size:28px;
+  letter-spacing:2px;
+}
+.calling{
+  color:#aaa;
+  margin-top:10px;
+}
+.buttons{
+  display:flex;
+  justify-content:space-around;
+  margin-bottom:40px;
+}
+.btn{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+}
+.accept{background:green;}
+.decline{background:red;}
+
+@keyframes vibrate{
+  0%{transform:translate(0)}
+  20%{transform:translate(-3px,3px)}
+  40%{transform:translate(-3px,-3px)}
+  60%{transform:translate(3px,3px)}
+  80%{transform:translate(3px,-3px)}
+  100%{transform:translate(0)}
+}
+.vibrate{
+  animation:vibrate 0.4s infinite;
+}
+</style>
+</head>
+
+<body onclick="startPrank()">
+
+<div class="screen vibrate" id="screen">
+  <div class="top">
+    <div class="calling">Incoming call</div>
+    <div class="number" id="number">Unknown</div>
+  </div>
+
+  <div class="buttons">
+    <div class="btn decline">✖</div>
+    <div class="btn accept">✔</div>
+  </div>
+</div>
+
+<audio id="ring" loop>
+  <source src="https://www.soundjay.com/phone/phone-ring-02.mp3">
+</audio>
+
+<script>
+function randomNumber(){
+  return "+964 " + Math.floor(100000000 + Math.random()*900000000);
+}
+
+function startPrank(){
+  document.getElementById("number").innerText = randomNumber();
+  document.getElementById("ring").play();
+
+  setInterval(()=>{
+    document.getElementById("number").innerText = randomNumber();
+  },4000);
+}
+</script>
+
+</body>
+</html>
